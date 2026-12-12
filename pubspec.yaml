@@ -1,13 +1,13 @@
 name: nutrient_flutter
 description: A Flutter plugin providing a feature-rich PDF viewing and editing experience to your users with the powerful Nutrient PDF SDK.
-version: 5.6.1
+version: 6.1.0
 homepage: https://nutrient.io/
 repository: https://github.com/PSPDFKit/pspdfkit-flutter
 issue_tracker: https://support.nutrient.io/hc/en-us/requests/new
 documentation: https://nutrient.io/guides/flutter/
 environment:
   sdk: '>=3.0.0 <4.0.0'
-  flutter: '>=3.41.1'
+  flutter: '>=3.44.6'
 
 dependencies:
   flutter:
@@ -16,11 +16,12 @@ dependencies:
   plugin_platform_interface: ^2.0.2
   flutter_web_plugins:
     sdk: flutter
-  # Platform interface and adapters for native SDK access
-  nutrient_flutter_platform_interface: ^1.2.0
-  nutrient_flutter_android: ^1.2.0
-  nutrient_flutter_ios: ^1.2.0
-  nutrient_flutter_web: ^1.1.0
+  # Platform interface and adapters for native SDK access. Each one is pinned to the version this
+  # release ships with: a later one is built against other native SDK versions (HYB-1141).
+  nutrient_flutter_platform_interface: '>=2.1.0 <2.1.1'
+  nutrient_flutter_android: '>=2.1.0 <2.1.1'
+  nutrient_flutter_ios: '>=2.1.0 <2.1.1'
+  nutrient_flutter_web: '>=2.1.0 <2.1.1'
 
 
 # For information on the generic Dart part of this file, see the
@@ -40,9 +41,24 @@ dev_dependencies:
   flutter_lints: ^2.0.1
   flutter_test:
     sdk: flutter
-  pigeon: ^24.2.1
-  build_runner: ^2.2.1
-  mockito: ^5.3.1
+  pigeon: ^26.3.4
+  build_runner: ^2.10.0
+  mockito: ^5.6.0
 
 false_secrets:
   - example/lib/utils/jwt_util.dart
+
+# Local development only: resolve the federated packages from the workspace so
+# this package builds and tests against the in-tree sources rather than the
+# published releases. The release process strips these before publishing, since
+# path dependencies cannot be published.
+dependency_overrides:
+  nutrient_flutter_platform_interface:
+    path: ./packages/nutrient_flutter_platform_interface
+  nutrient_flutter_android:
+    path: ./packages/nutrient_flutter_android
+  nutrient_flutter_ios:
+    path: ./packages/nutrient_flutter_ios
+  nutrient_flutter_web:
+    path: ./packages/nutrient_flutter_web
+
