@@ -12,9 +12,7 @@ package com.pspdfkit.flutter.pspdfkit.toolbar
 import android.content.Context
 import android.util.Log
 import androidx.annotation.IdRes
-import androidx.annotation.IntRange
 import com.pspdfkit.R
-import com.pspdfkit.ui.toolbar.ContextualToolbar
 import com.pspdfkit.ui.toolbar.grouping.presets.MenuItem
 import com.pspdfkit.ui.toolbar.grouping.presets.PresetMenuItemGroupingRule
 
@@ -123,14 +121,13 @@ class FlutterMenuGroupingRule(context: Context, menuItems: List<Any>) :
             "undoRedoTool" -> return R.id.pspdf__annotation_toolbar_group_undo_redo
             "writingTool" -> return R.id.pspdf__annotation_toolbar_group_writing
             "drawingTool" -> return R.id.pspdf__annotation_toolbar_group_drawing
-            "link" -> return R.id.pspdf__link_creator_dialog_edit_text
         }
         Log.i(TAG, String.format("Received unknown menu item %s.", name))
         return INVALID_ID
     }
 
     override fun getGroupPreset(
-        @IntRange(from = ContextualToolbar.MIN_TOOLBAR_CAPACITY.toLong()) capacity: Int,
+        capacity: Int,
         itemsCount: Int
     ): List<MenuItem> {
         return items
